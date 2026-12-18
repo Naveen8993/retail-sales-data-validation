@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Valid input should be accepted,"A valid record is present (ORD-0073: date 2026-01-10, region North, category Office, quantity 4, unit_price 250.00, unit_cost 202.37, returned 1)",PASS,Example record meets the documented field meanings and has no missing values.
+T02,Missing or empty input,Missing or empty required input should be rejected or flagged,10 records have a missing unit_price value; no other fields have missing values,PASS,Missing-value check detects 10 blank unit_price cells.
+T03,Constraint violation,Values violating field constraints should be rejected or flagged,12 invalid date values; 25 repeated order_id entries; 9 category values contain trailing spaces or inconsistent casing,PASS,"Constraint checks identify invalid dates, duplicate identifiers, and inconsistent category formatting."
