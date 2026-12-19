@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Valid rows accepted,483 valid rows retained; 25 exact duplicates removed; invalid/missing required fields excluded,PASS,Cleaned dataset contains 483 rows with valid dates and unit_price; category/region whitespace and case normalized.
+T02,Missing or empty input,Rows with missing required values rejected,8 rows with missing unit_price found after exact deduplication; 7 are missing-price-only and 1 also has invalid date,PASS,Required unit_price is not imputed; affected rows excluded. No missing values in other required fields.
+T03,Constraint violation,Invalid dates and duplicate records rejected/removed,25 exact duplicate rows removed; 10 rows have invalid dates after deduplication; invalid-date/missing-price overlap = 1,PASS,Dates parsed as ISO dates; invalid-date rows excluded. Exact duplicate records retained once.
