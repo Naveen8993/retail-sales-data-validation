@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"KPI values calculate from valid, non-returned records","Net sales ₹699,180; profit ₹244,662.88; units 2,015; margin 34.99%",PASS (calculation),Calculated from deduplicated source data; dashboard UI not independently tested
+T02,Missing or empty input,Show a clear no-data message when filters return no records,Not executed,NOT RUN,Requires testing in the dashboard after implementation
+T03,Constraint violation,Flag invalid dates and missing unit prices,10 invalid dates and 8 missing unit prices after deduplication,PASS (data check),Detected in source data; dashboard rejection/flagging behavior not independently tested
